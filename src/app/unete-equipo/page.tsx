@@ -10,7 +10,7 @@ import { Proof } from "@/components/sections/Proof";
 import { Services } from "@/components/sections/Services";
 import { TeamHero } from "@/components/sections/TeamHero";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { site } from "@/config/site";
+import { heroImage } from "@/content/images";
 import { concerns, faqs, formOptions, proof, services } from "@/content/team";
 import { teamCopy as copy, teamWhatsapp } from "@/content/teamCopy";
 import { teamSchema } from "@/lib/schema";
@@ -30,7 +30,7 @@ export default function TeamPage() {
       legal="Página orientada a atracción de asesores y crecimiento profesional dentro de eXp Realty México."
     >
       <JsonLd data={teamSchema(faqs)} />
-      <TeamHero image={site.heroImage} {...copy.hero} />
+      <TeamHero image={heroImage} {...copy.hero} />
       <Editorial {...copy.why} />
       <BrandTrust {...copy.brand} />
       <Services heading={copy.profiles} items={services} />

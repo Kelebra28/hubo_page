@@ -1,8 +1,9 @@
+import type { StaticImageData } from "next/image";
 import { HeroImage } from "@/components/ui/HeroImage";
 import { SmartLink } from "@/components/ui/SmartLink";
 import type { Action } from "@/content/types";
 
-type Props = { image: string; kicker: string; title: string; text: string; primary: Action; secondary: Action };
+type Props = { image: StaticImageData; kicker: string; title: string; text: string; primary: Action; secondary: Action };
 
 export function Hero({ image, kicker, title, text, primary, secondary }: Props) {
   return (

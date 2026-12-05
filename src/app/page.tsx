@@ -12,7 +12,7 @@ import { Proof } from "@/components/sections/Proof";
 import { Showcase } from "@/components/sections/Showcase";
 import { VisualGrid } from "@/components/sections/VisualGrid";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { site } from "@/config/site";
+import { heroImage } from "@/content/images";
 import { cardsOf } from "@/content/cards";
 import { concerns, faqs, formOptions, processes, proof } from "@/content/home";
 import { homeCopy as copy } from "@/content/homeCopy";
@@ -29,7 +29,7 @@ export default function HomePage() {
   return (
     <PageShell whatsappMessage="Hola Hugo, quiero información sobre asesoría inmobiliaria">
       <JsonLd data={homeSchema(faqs)} />
-      <Hero image={site.heroImage} {...copy.hero} />
+      <Hero image={heroImage} {...copy.hero} />
       <Editorial {...copy.about} />
       <BrandTrust {...copy.brand} />
       <VisualGrid images={copy.gallery} />

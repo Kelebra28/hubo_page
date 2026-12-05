@@ -1,9 +1,10 @@
+import type { StaticImageData } from "next/image";
 import { HeroImage } from "@/components/ui/HeroImage";
 import { SmartLink } from "@/components/ui/SmartLink";
 import type { Action, Heading, Item } from "@/content/types";
 
 type Props = {
-  image: string;
+  image: StaticImageData;
   intro: Required<Heading>;
   actions: [Action, Action];
   points: string[];

@@ -34,7 +34,7 @@ export function Footer({ brand, name, tagline, legal, columns, contact, legalLin
         ))}
       </div>
       <div className="container footer-legal">
-        <p>© {new Date().getFullYear()} {name}. {legal}</p>
+        <p>© {new Date().getFullYear()} {name}. {legal} Algunas imágenes son ilustrativas.</p>
         <div>{legalLinks.map(({ label, href }) => <SmartLink key={href} href={href}>{label}</SmartLink>)}</div>
       </div>
     </footer>
