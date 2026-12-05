@@ -12,6 +12,7 @@ import { Proof } from "@/components/sections/Proof";
 import { Services } from "@/components/sections/Services";
 import { VisualGrid } from "@/components/sections/VisualGrid";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { site } from "@/config/site";
 import { concerns, faqs, formOptions, processes, proof, services } from "@/content/home";
 import { homeCopy as copy } from "@/content/homeCopy";
 import { homeSchema } from "@/lib/schema";
@@ -25,9 +26,9 @@ export const metadata = buildMetadata({
 
 export default function HomePage() {
   return (
-    <PageShell whatsappMessage="Hola Hugo, quiero información sobre asesoría inmobiliaria" contactHref="#contacto">
+    <PageShell whatsappMessage="Hola Hugo, quiero información sobre asesoría inmobiliaria">
       <JsonLd data={homeSchema(faqs)} />
-      <Hero {...copy.hero} />
+      <Hero image={site.heroImage} {...copy.hero} />
       <Editorial {...copy.about} />
       <BrandTrust {...copy.brand} />
       <VisualGrid images={copy.gallery} />

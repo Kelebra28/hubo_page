@@ -1,34 +1,42 @@
 import Image from "next/image";
 import brokerMark from "@/assets/exp-realty-logo.png";
 import { SmartLink } from "@/components/ui/SmartLink";
-import { site, type NavLink } from "@/config/site";
-import { landings } from "@/content/landings";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import type { NavLink } from "@/config/site";
 
-export function Footer({ links, tagline, legal }: { links: NavLink[]; tagline: string; legal: string }) {
+type Props = {
+  brand: string; name: string; tagline: string; legal: string;
+  columns: { title: string; links: NavLink[] }[];
+  contact: { whatsappHref: string; phoneHref: string; phoneLabel: string; email: string };
+  legalLinks: NavLink[];
+};
+
+export function Footer({ brand, name, tagline, legal, columns, contact, legalLinks }: Props) {
   return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
-        <div className="footer-brand">
-          <span className="footer-logo"><Image src={brokerMark} alt="Powered by eXp Realty" sizes="80px" /></span>
-          <div><strong>{site.name}</strong><p>{tagline}</p></div>
-        </div>
-        <div className="footer-column">
-          <h3>Secciones</h3>
-          {links.map(({ label, href }) => <SmartLink key={href} href={href}>{label}</SmartLink>)}
-          <SmartLink href={site.privacyPath}>Aviso de Privacidad</SmartLink>
-        </div>
-        <div className="footer-column">
-          <h3>Contacto</h3>
-          <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>
-          <SmartLink href={whatsappUrl()}>WhatsApp directo</SmartLink>
-          <span>Ciudad de México</span>
-        </div>
+    <footer className="footer">
+      <div className="container footer-cta">
+        <h2>¿Listo para mover tu propiedad?</h2>
+        <a href={contact.whatsappHref} className="menu-cta" target="_blank" rel="noopener"><WhatsAppIcon /> Escribir por WhatsApp</a>
       </div>
-      <nav className="container footer-landings" aria-label="Servicios y zonas">
-        {landings.map(({ slug, label }) => <SmartLink key={slug} href={`/${slug}/`}>{label}</SmartLink>)}
-      </nav>
-      <div className="container footer-bottom"><p>© {new Date().getFullYear()} {site.name}. {legal}</p></div>
+      <div className="container footer-columns">
+        <div className="footer-about">
+          <Image src={brokerMark} alt="Powered by eXp Realty" sizes="120px" className="footer-mark" />
+          <strong>{brand}</strong>
+          <p>{name} · {tagline}</p>
+          <a href={contact.phoneHref}>{contact.phoneLabel}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+        {columns.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <h3>{title}</h3>
+            {links.map(({ label, href }) => <SmartLink key={href} href={href}>{label}</SmartLink>)}
+          </nav>
+        ))}
+      </div>
+      <div className="container footer-legal">
+        <p>© {new Date().getFullYear()} {name}. {legal}</p>
+        <div>{legalLinks.map(({ label, href }) => <SmartLink key={href} href={href}>{label}</SmartLink>)}</div>
+      </div>
     </footer>
   );
 }

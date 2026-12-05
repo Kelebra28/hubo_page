@@ -54,19 +54,23 @@ export const faqs: Faq[] = [
 export const services: Item[] = [
   {
     "title": "Venta de propiedades",
-    "text": "Te ayudo a definir el valor de tu inmueble, preparar la operación y conectar con compradores serios para vender con mejor estrategia."
+    "text": "Te ayudo a definir el valor de tu inmueble, preparar la operación y conectar con compradores serios para vender con mejor estrategia.",
+    "href": "/vender-propiedad/"
   },
   {
     "title": "Renta de inmuebles",
-    "text": "Apoyo tanto a propietarios como a personas que buscan rentar con mejor filtrado, mayor orden y menor desgaste."
+    "text": "Apoyo tanto a propietarios como a personas que buscan rentar con mejor filtrado, mayor orden y menor desgaste.",
+    "href": "/rentar-propiedad/"
   },
   {
     "title": "Compra de propiedades",
-    "text": "Si estás buscando una propiedad para vivir o invertir, te acompaño a evaluar opciones, revisar condiciones y negociar mejor."
+    "text": "Si estás buscando una propiedad para vivir o invertir, te acompaño a evaluar opciones, revisar condiciones y negociar mejor.",
+    "href": "/comprar-propiedad/"
   },
   {
     "title": "Inversión inmobiliaria",
-    "text": "Reviso contigo el objetivo, perfil del inmueble y contexto de la operación para encontrar opciones más alineadas a tu visión patrimonial."
+    "text": "Reviso contigo el objetivo, perfil del inmueble y contexto de la operación para encontrar opciones más alineadas a tu visión patrimonial.",
+    "href": "/venta-de-terrenos/"
   }
 ];
 

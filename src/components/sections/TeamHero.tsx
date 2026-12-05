@@ -1,7 +1,9 @@
+import { HeroImage } from "@/components/ui/HeroImage";
 import { SmartLink } from "@/components/ui/SmartLink";
 import type { Action, Heading, Item } from "@/content/types";
 
 type Props = {
+  image: string;
   intro: Required<Heading>;
   actions: [Action, Action];
   points: string[];
@@ -9,9 +11,10 @@ type Props = {
   stats: Item[];
 };
 
-export function TeamHero({ intro, actions: [primary, secondary], points, card, stats }: Props) {
+export function TeamHero({ image, intro, actions: [primary, secondary], points, card, stats }: Props) {
   return (
     <section className="team-hero" id="inicio">
+      <HeroImage src={image} />
       <div className="team-hero-overlay" />
       <div className="container team-hero-grid">
         <div className="team-hero-copy">

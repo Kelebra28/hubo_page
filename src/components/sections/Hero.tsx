@@ -1,11 +1,13 @@
+import { HeroImage } from "@/components/ui/HeroImage";
 import { SmartLink } from "@/components/ui/SmartLink";
 import type { Action } from "@/content/types";
 
-type Props = { kicker: string; title: string; text: string; primary: Action; secondary: Action };
+type Props = { image: string; kicker: string; title: string; text: string; primary: Action; secondary: Action };
 
-export function Hero({ kicker, title, text, primary, secondary }: Props) {
+export function Hero({ image, kicker, title, text, primary, secondary }: Props) {
   return (
     <section className="hero-luxury" id="inicio">
+      <HeroImage src={image} />
       <div className="hero-overlay" />
       <div className="container hero-luxury-content">
         <div className="hero-glass-card">

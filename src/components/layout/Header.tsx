@@ -2,31 +2,53 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import brokerMark from "@/assets/exp-realty-logo.png";
 import { SmartLink } from "@/components/ui/SmartLink";
-import type { NavLink } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import type { NavItem } from "@/config/nav";
 import { useScrolled } from "./useScrolled";
 
-export function Header({ name, links, contactHref }: { name: string; links: NavLink[]; contactHref: string }) {
+export function Header({ name, items, contactHref }: { name: string; items: NavItem[]; contactHref: string }) {
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled();
-  const close = () => setOpen(false);
+
+  const closeOnLink = (event: MouseEvent<HTMLElement>) => {
+    const link = (event.target as HTMLElement).closest("a");
+    if (!link) return;
+    setOpen(false);
+    link.blur();
+  };
 
   return (
-    <header className={scrolled ? "site-header scrolled" : "site-header"}>
+    <header className={scrolled || open ? "site-header scrolled" : "site-header"}>
       <div className="container nav-wrap">
         <Link href="/" className="brand">
           <span className="brand-mark"><Image src={brokerMark} alt="Powered by eXp Realty" sizes="80px" /></span>
           <span className="brand-text">
             <strong>{name}</strong>
-            <small>Asesor inmobiliario · Powered by eXp Realty México</small>
+            <small>Asesor inmobiliario</small>
           </span>
         </Link>
-        <button type="button" className="nav-toggle" aria-label="Abrir menú" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
-        <nav className={open ? "site-nav open" : "site-nav"} onClick={close}>
-          {links.map(({ label, href }) => <SmartLink key={href} href={href}>{label}</SmartLink>)}
-          <SmartLink href={contactHref} className="btn btn-nav">Contacto</SmartLink>
+        <button type="button" className="nav-toggle" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+          {open ? "✕" : "☰"}
+        </button>
+        <nav id="menu" className={open ? "menu open" : "menu"} onClick={closeOnLink}>
+          {items.map((item) =>
+            "children" in item ? (
+              <div className="menu-group" key={item.label}>
+                <button type="button" className="menu-link">{item.label} <span aria-hidden="true">▾</span></button>
+                <div className="menu-panel">
+                  {item.children.map(({ label, href }) => <SmartLink key={href} href={href}>{label}</SmartLink>)}
+                </div>
+              </div>
+            ) : (
+              <SmartLink key={item.href} href={item.href} className="menu-link">{item.label}</SmartLink>
+            ),
+          )}
+          <a href={contactHref} className="menu-cta" target="_blank" rel="noopener">
+            <WhatsAppIcon /> Contactar
+          </a>
         </nav>
       </div>
     </header>

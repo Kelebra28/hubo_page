@@ -1,6 +1,8 @@
 "use client";
 
 import type { FormEvent } from "react";
+import Link from "next/link";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { site } from "@/config/site";
 import { openLead } from "@/lib/lead";
 
@@ -31,10 +33,13 @@ export function ContactForm({ label, options, placeholder }: { label: string; op
         <label htmlFor="mensaje">Mensaje</label>
         <textarea id="mensaje" name="mensaje" rows={5} placeholder={placeholder} />
       </div>
-      <button type="submit" className="btn btn-primary btn-full">Enviar por WhatsApp</button>
+      <label className="form-consent">
+        <input type="checkbox" required />
+        <span>He leído el <Link href="/aviso-de-privacidad/" target="_blank">aviso de privacidad</Link>.</span>
+      </label>
+      <button type="submit" className="btn btn-whatsapp btn-full"><WhatsAppIcon /> Enviar por WhatsApp</button>
       <p className="form-note">
-        Este formulario redirige a WhatsApp para contacto directo con {site.name}.{" "}
-        <a href={site.privacyPath} target="_blank" rel="noopener">Aviso de Privacidad</a>
+        Este formulario redirige a WhatsApp para contacto directo con {site.name}.
       </p>
     </form>
   );
