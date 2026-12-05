@@ -2,6 +2,7 @@ import Image from "next/image";
 import brokerMark from "@/assets/exp-realty-logo.png";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { site, type NavLink } from "@/config/site";
+import { landings } from "@/content/landings";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export function Footer({ links, tagline, legal }: { links: NavLink[]; tagline: string; legal: string }) {
@@ -24,6 +25,9 @@ export function Footer({ links, tagline, legal }: { links: NavLink[]; tagline: s
           <span>Ciudad de México</span>
         </div>
       </div>
+      <nav className="container footer-landings" aria-label="Servicios y zonas">
+        {landings.map(({ slug, label }) => <SmartLink key={slug} href={`/${slug}/`}>{label}</SmartLink>)}
+      </nav>
       <div className="container footer-bottom"><p>© {new Date().getFullYear()} {site.name}. {legal}</p></div>
     </footer>
   );

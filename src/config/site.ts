@@ -1,5 +1,6 @@
 export const site = {
   name: "Hugo Basurto",
+  brand: "Raíces Hogar Feliz",
   url: "https://www.raiceshogarfeliz.com",
   phone: "+525534775471",
   phoneLabel: "55 3477 5471",

@@ -1463,3 +1463,6 @@ textarea:focus {
 /* Páginas sin foto de portada: encabezado oscuro para que se lea */
 body:has(.page-top, .not-found) .site-header { background: rgba(12, 20, 35, 0.92); }
 .page-top .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.footer-landings { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.5rem; color: rgba(255,255,255,.72); }
+.article-content nav a { text-decoration: underline; }
+.article-cta h2 { margin-top: 0; }

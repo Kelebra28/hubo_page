@@ -18,7 +18,7 @@ import { homeSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Hugo Basurto | Asesor Inmobiliario en CDMX | Compra, Venta y Renta",
+  title: "Raíces Hogar Feliz | Hugo Basurto, asesor inmobiliario",
   description: "Hugo Basurto, asesor inmobiliario en Ciudad de México. Te ayudo a comprar, vender, rentar o invertir en bienes raíces con acompañamiento claro, cercano y profesional, respaldado por eXp Realty México.",
   path: "/",
 });

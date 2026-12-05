@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import type { Faq } from "@/content/types";
 import type { Post } from "@/content/posts";
+import type { Landing } from "@/content/landings";
 
 const context = "https://schema.org";
 const absolute = (path: string) => `${site.url}${path}`;
@@ -32,6 +33,7 @@ export const homeSchema = (faqs: Faq[]) => ({
       "@type": "RealEstateAgent",
       "@id": absolute("/#agent"),
       name: site.name,
+      alternateName: site.brand,
       description: "Asesor inmobiliario en Ciudad de México para compra, venta, renta e inversión en bienes raíces.",
       areaServed: ["Ciudad de México", "Estado de México", "México"],
       telephone: site.phone,
@@ -58,4 +60,19 @@ export const postSchema = (post: Post) => ({
   publisher: { "@type": "Organization", name: site.name },
   datePublished: post.published,
   dateModified: post.modified,
+});
+
+export const landingSchema = ({ slug, title, description, faqs, label }: Landing) => ({
+  "@context": context,
+  "@graph": [
+    { "@type": "Service", name: title, description, url: absolute(`/${slug}/`), provider: person, areaServed: ["Ciudad de México", "Estado de México"] },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: absolute("/") },
+        { "@type": "ListItem", position: 2, name: label, item: absolute(`/${slug}/`) },
+      ],
+    },
+    faqPage(faqs),
+  ],
 });

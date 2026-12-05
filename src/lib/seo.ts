@@ -8,7 +8,7 @@ export function buildMetadata({ title, description, path, image = "/img/logo-hug
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, type, locale: "es_MX", siteName: `${site.name} | Asesor Inmobiliario`, images: [image] },
+    openGraph: { title, description, url: path, type, locale: "es_MX", siteName: `${site.brand} | ${site.name}`, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
