@@ -1382,3 +1382,42 @@ body:has(.page-top, .not-found) .site-header { background: rgba(12, 20, 35, 0.92
 .legal-layout section { scroll-margin-top: 110px; }
 body:has(.legal-layout) .site-header { background: rgba(12,20,35,.92); }
 @media (max-width: 900px) { .legal-layout { grid-template-columns: 1fr; gap: 1.5rem; } .legal-index { position: static; } }
+
+/* ===== Escaparate de servicios y zonas ===== */
+.showcase-dark { background: radial-gradient(circle at 80% 0, #1d2940, var(--navy) 60%); }
+.showcase-head { max-width: 720px; margin-bottom: 2.8rem; }
+.showcase-head h2, .landing-hero h1, .photo-card h3, .step-grid h2, .landing-cta h2 { font-family: var(--font-serif), serif; font-weight: 600; letter-spacing: -.01em; }
+.showcase-head h2 { margin: 0 0 .8rem; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1; color: var(--navy); }
+.showcase-head p:last-child { margin: 0; color: var(--muted); }
+.showcase-dark .showcase-head h2 { color: var(--white); }
+.showcase-dark .showcase-head p:last-child { color: rgba(255,255,255,.72); }
+.showcase-grid, .showcase-wide { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.photo-card { position: relative; display: flex; align-items: flex-end; min-height: 440px; overflow: hidden; border-radius: var(--radius-lg); background: var(--navy-soft); color: var(--white); isolation: isolate; }
+.showcase-wide .photo-card { min-height: 500px; }
+.photo-card img { object-fit: cover; z-index: -2; height: 100%; transition: scale .7s ease; }
+.photo-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,13,24,.05) 20%, rgba(8,13,24,.92) 88%); }
+.photo-card::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(199,165,106,.55); border-radius: 12px; opacity: 0; transition: opacity .35s ease; }
+.photo-card:hover img, .photo-card:focus-visible img { scale: 1.07; }
+.photo-card:hover::after, .photo-card:focus-visible::after { opacity: 1; }
+.photo-card-body { padding: 2.2rem; }
+.photo-card h3 { margin: 0 0 .5rem; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; }
+.photo-card p { margin: 0 0 1.1rem; color: rgba(255,255,255,.82); font-size: .96rem; max-width: 46ch; }
+.photo-card span { color: #e9cd98; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; }
+
+/* ===== Páginas de servicio y zona ===== */
+.landing-hero { position: relative; display: flex; align-items: flex-end; min-height: min(82vh, 720px); isolation: isolate; color: var(--white); background: var(--navy); }
+.landing-hero > img { object-fit: cover; height: 100%; z-index: -2; }
+.landing-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,13,24,.9), rgba(8,13,24,.35)), linear-gradient(0deg, rgba(8,13,24,.7), transparent 50%); }
+.landing-hero-body { padding: 9rem 0 4.5rem; }
+.landing-hero nav { color: #e9cd98; font-size: .85rem; margin-bottom: 1.2rem; }
+.landing-hero h1 { margin: 0 0 1.2rem; max-width: 16ch; font-size: clamp(2.8rem, 6.5vw, 5.4rem); line-height: .98; }
+.landing-hero p { margin: 0 0 2rem; max-width: 56ch; font-size: 1.12rem; color: rgba(255,255,255,.88); }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.step-grid li { counter-increment: step; padding: 2.2rem; background: var(--white); border-radius: var(--radius-lg); border-top: 3px solid var(--gold); box-shadow: var(--shadow-soft); }
+.step-grid li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-serif), serif; font-size: 3.4rem; line-height: 1; color: var(--gold); }
+.step-grid h2 { margin: .8rem 0; font-size: 1.9rem; line-height: 1.1; color: var(--navy); }
+.step-grid p { margin: 0; color: var(--muted); line-height: 1.75; }
+.landing-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 3rem; padding: 2.5rem; border-radius: var(--radius-lg); background: var(--navy); color: var(--white); }
+.landing-cta h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+.landing-hero .menu-cta, .landing-cta .menu-cta { padding: 1rem 1.6rem; }
+@media (max-width: 800px) { .showcase-grid, .showcase-wide { grid-template-columns: 1fr; } .photo-card, .showcase-wide .photo-card { min-height: 400px; } .photo-card-body { padding: 1.6rem; } .step-grid li { padding: 1.6rem; } }

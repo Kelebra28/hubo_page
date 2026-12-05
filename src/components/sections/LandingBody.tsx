@@ -1,28 +1,41 @@
+import Image from "next/image";
+import Link from "next/link";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import type { Picture } from "@/content/images";
 import type { Action, Item } from "@/content/types";
 
-type Props = { title: string; intro: string; sections: Item[]; cta: Action; related: Action[] };
+type Props = { label: string; title: string; intro: string; image: Picture; sections: Item[]; cta: Action };
 
-export function LandingBody({ title, intro, sections, cta, related }: Props) {
+export function LandingBody({ label, title, intro, image, sections, cta }: Props) {
+  const button = (
+    <SmartLink href={cta.href} className="menu-cta"><WhatsAppIcon /> {cta.label}</SmartLink>
+  );
+
   return (
-    <article className="section page-top">
-      <div className="container article-container">
-        <h1 className="article-title">{title}</h1>
-        <div className="article-content">
+    <>
+      <section className="landing-hero">
+        <Image src={image} alt="" fill preload fetchPriority="high" sizes="100vw" />
+        <div className="container landing-hero-body">
+          <nav aria-label="Ruta de navegación"><Link href="/">Inicio</Link> / <span>{label}</span></nav>
+          <h1>{title}</h1>
           <p>{intro}</p>
-          {sections.map((section) => (
-            <section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>
-          ))}
-          <div className="article-cta">
-            <h2>¿Revisamos tu caso?</h2>
-            <SmartLink href={cta.href} className="btn btn-primary">{cta.label}</SmartLink>
-          </div>
-          <nav aria-label="Páginas relacionadas">
-            <h2>También te puede interesar</h2>
-            <ul>{related.map(({ label, href }) => <li key={href}><SmartLink href={href}>{label}</SmartLink></li>)}</ul>
-          </nav>
+          {button}
         </div>
-      </div>
-    </article>
+      </section>
+      <section className="section">
+        <div className="container">
+          <ol className="step-grid">
+            {sections.map((section) => (
+              <li key={section.title}><h2>{section.title}</h2><p>{section.text}</p></li>
+            ))}
+          </ol>
+          <div className="landing-cta">
+            <h2>¿Revisamos tu caso?</h2>
+            {button}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -48,6 +48,11 @@ export const homeCopy = {
     title: "Asesoría inmobiliaria con enfoque patrimonial",
     text: "El objetivo principal es ayudarte a resolver decisiones inmobiliarias importantes con más claridad, mejor estrategia y atención directa.",
   },
+  zones: {
+    eyebrow: "Zonas",
+    title: "Dónde trabajo",
+    text: "Venta, renta y compra en Ciudad de México y Estado de México.",
+  },
   proof: {
     eyebrow: "Confianza y experiencia",
     title: "Una trayectoria que transmite seguridad.",

@@ -9,11 +9,12 @@ import { FaqList } from "@/components/sections/FaqList";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Proof } from "@/components/sections/Proof";
-import { Services } from "@/components/sections/Services";
+import { Showcase } from "@/components/sections/Showcase";
 import { VisualGrid } from "@/components/sections/VisualGrid";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/config/site";
-import { concerns, faqs, formOptions, processes, proof, services } from "@/content/home";
+import { cardsOf } from "@/content/cards";
+import { concerns, faqs, formOptions, processes, proof } from "@/content/home";
 import { homeCopy as copy } from "@/content/homeCopy";
 import { homeSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -32,7 +33,8 @@ export default function HomePage() {
       <Editorial {...copy.about} />
       <BrandTrust {...copy.brand} />
       <VisualGrid images={copy.gallery} />
-      <Services id="servicios" heading={copy.services} items={services} />
+      <Showcase id="servicios" tone="dark" heading={copy.services} cards={cardsOf("service")} />
+      <Showcase id="zonas" layout="wide" heading={copy.zones} cards={cardsOf("zone")} />
       <Proof heading={copy.proof} items={proof} note={copy.proofNote} />
       <DarkBand {...copy.concerns} items={concerns} />
       <Process heading={copy.process} items={processes} />
