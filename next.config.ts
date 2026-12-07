@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [60, 75],
   },
-  redirects: async () => [{ source: "/nuevos", destination: "/", permanent: true }],
+  redirects: async () => [
+    { source: "/nuevos", destination: "/", permanent: true },
+    { source: "/inversiones-terrenos", destination: "/blog/inversiones-terrenos/", permanent: true },
+  ],
 };
 
 export default nextConfig;
