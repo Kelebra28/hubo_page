@@ -1,4 +1,8 @@
-import type { Faq, Item } from "./types";
+import type { Faq, Heading, Item } from "./types";
+
+export type Extra =
+  | { type: "cards"; heading: Heading; items: Item[] }
+  | { type: "list"; eyebrow: string; title: string; items: string[] };
 
 export type Landing = {
   slug: string;
@@ -9,6 +13,7 @@ export type Landing = {
   title: string;
   intro: string;
   sections: Item[];
+  extras?: Extra[];
   faqs: Faq[];
   whatsappMessage: string;
 };
@@ -18,19 +23,109 @@ export const landings: Landing[] = [
     slug: "vender-propiedad",
     label: "Vender tu propiedad",
     group: "service",
-    metaTitle: "Vender casa o departamento en CDMX y Edomex | Hugo Basurto",
-    description: "Asesoría para vender tu casa o departamento en CDMX y Estado de México: valor de mercado, documentos, promoción, negociación y cierre.",
+    metaTitle: "Vender casa o terreno en CDMX y Edomex | Hugo Basurto",
+    description: "Asesoría para vender tu casa, departamento o terreno en CDMX y Estado de México: opinión de valor, promoción, negociación y acompañamiento hasta la firma.",
     title: "Vende tu casa o departamento en CDMX y Estado de México",
-    intro: "Vender bien empieza antes de publicar: con un precio sustentado, los papeles en orden y una estrategia para atraer compradores con posibilidad real de comprar.",
+    intro: "Vender bien no es publicar y esperar. Revisamos el valor, los papeles y la estrategia antes de salir al mercado, y te acompaño desde la primera llamada hasta la firma de escrituras.",
     sections: [
-      { title: "Un precio que se pueda defender", text: "Un precio demasiado alto deja el inmueble meses sin movimiento; uno demasiado bajo te cuesta dinero. Revisamos referencias de la zona, el estado del inmueble y sus características para definir un rango realista y una estrategia de negociación." },
-      { title: "Documentos que conviene reunir", text: "Escritura, boletas de predial y agua, identificación oficial y, según el caso, acta de matrimonio, régimen de condominio o carta de liberación de hipoteca. La lista exacta depende de tu inmueble y la confirma la notaría. Revisarla desde el inicio evita que la operación se detenga al final." },
-      { title: "Promoción y filtro de interesados", text: "Preparamos la presentación del inmueble, lo publicamos y damos seguimiento a cada interesado. Antes de agendar visitas se pregunta por presupuesto y forma de pago, para cuidar tu tiempo y tu seguridad." },
-      { title: "Negociación y firma", text: "Te acompaño en las ofertas, los acuerdos por escrito y la coordinación con la notaría hasta la firma y la entrega." },
+      { title: "Primer contacto y entrevista", text: "Conozco el inmueble, tus razones para vender, tus expectativas económicas y tus tiempos." },
+      { title: "Visita y levantamiento", text: "Visito la propiedad para conocer su distribución, dimensiones, condiciones y entorno." },
+      { title: "Revisión documental inicial", text: "Pido los documentos necesarios para identificar la situación jurídica y registral del inmueble y detectar obstáculos antes de promoverlo." },
+      { title: "Opinión de valor", text: "Investigo propiedades comparables y defino un rango de valor y un precio estratégico de salida." },
+      { title: "Contrato de intermediación", text: "Formalizamos el servicio por escrito: condiciones, responsabilidades de ambas partes y honorarios." },
+      { title: "Preparación y promoción", text: "Armo la estrategia: fotografías, descripción comercial, portales inmobiliarios, redes sociales y campañas digitales." },
+      { title: "Atención y filtro de prospectos", text: "Atiendo a los interesados, los califico y coordino visitas con compradores que tengan posibilidad real de comprar." },
+      { title: "Negociación y ofertas", text: "Te presento cada propuesta, analizamos las condiciones y negocio para llegar a un acuerdo favorable." },
+      { title: "Formalización", text: "Coordino la integración de documentos, la revisión notarial, los contratos preparatorios y los trámites." },
+      { title: "Firma de escrituras y cierre", text: "Doy seguimiento hasta la firma de escrituras y la conclusión de la compraventa." },
+    ],
+    extras: [
+      {
+        type: "cards",
+        heading: {
+          eyebrow: "Precio",
+          title: "Cómo calculo el valor de tu propiedad",
+          text: "El precio no sale de lo que necesitas obtener ni de lo que invertiste: se calcula con una opinión de valor.",
+        },
+        items: [
+          { title: "Qué se analiza", text: "Ubicación, superficie de terreno y construcción, antigüedad, estado de conservación, distribución, acabados, servicios, demanda de la zona y situación jurídica y documental." },
+          { title: "Tres métodos de valuación", text: "Comparativo de mercado con propiedades similares en venta y renta y operaciones comparables de la zona. Cuando la propiedad lo amerita, también capitalización de rentas y costo de construcción." },
+          { title: "Tres escenarios de precio", text: "Un precio conservador, uno comercial y uno optimista, para que decidas con información." },
+          { title: "Un precio de salida estratégico", text: "Para evitar dos errores comunes: publicar por encima del valor real y pasar meses sin vender, o publicar por debajo de su potencial y perder dinero." },
+        ],
+      },
+      {
+        type: "list",
+        eyebrow: "Antes de vender",
+        title: "Lo que suele frenar una venta y cómo se atiende",
+        items: [
+          "Documentación incompleta o irregular: se revisa qué documentos o trámites hay que atender antes de concretar la operación.",
+          "Propiedad heredada: se revisa quién tiene facultades para vender y se coordina con abogados y notarías.",
+          "Hipoteca pendiente: se analiza el saldo y la cancelación junto con la institución financiera y la notaría.",
+          "Problemas de inscripción en el Registro Público de la Propiedad: se da seguimiento a los trámites adicionales.",
+          "Propiedad intestada o con derechos de posesión: primero se analiza la viabilidad jurídica y las alternativas de regularización.",
+          "Precio solicitado distinto al valor de mercado: se presenta un análisis comparativo para ajustar la estrategia.",
+          "Compradores sin capacidad de pago comprobada: se precalifica a los interesados antes de negociar.",
+        ],
+      },
+      {
+        type: "cards",
+        heading: {
+          eyebrow: "Zonas",
+          title: "Dónde trabajo",
+          text: "Mi actividad se concentra en el norte de la Ciudad de México y del Estado de México. También he atendido propiedades en Hidalgo y Yucatán.",
+        },
+        items: [
+          { title: "Azcapotzalco, CDMX", text: "Alcaldía con actividad residencial, comercial e industrial, colonias tradicionales y zonas de crecimiento inmobiliario, con buena conectividad con vialidades y corredores industriales." },
+          { title: "Cuauhtémoc, CDMX", text: "Una de las alcaldías más dinámicas: Roma, Condesa, Juárez, Doctores y Santa María la Ribera. Ubicación céntrica, transporte y propiedades residenciales, comerciales y de inversión." },
+          { title: "Miguel Hidalgo, CDMX", text: "Mercado diverso y de valor patrimonial: Polanco, Anzures, Lomas de Chapultepec, Granada, Escandón y Popotla. Vivienda, departamentos, oficinas y espacios comerciales." },
+          { title: "Naucalpan, Edomex", text: "Mercado residencial, comercial e industrial con diferencias importantes de valor según la ubicación y la accesibilidad." },
+          { title: "Cuautitlán Izcalli, Edomex", text: "Demanda de vivienda familiar y buena conexión con corredores industriales y comerciales." },
+          { title: "Tepotzotlán, Edomex", text: "Oportunidades en terrenos, propiedades residenciales y espacios con potencial comercial o industrial." },
+        ],
+      },
+      {
+        type: "cards",
+        heading: {
+          eyebrow: "Casos reales",
+          title: "Así se ve el acompañamiento en la práctica",
+          text: "Casos reales, sin nombres ni direcciones.",
+        },
+        items: [
+          { title: "Del arrendamiento a la compraventa", text: "Una propiedad llevaba años rentada y la inquilina quiso comprarla, pero su oferta inicial estaba lejos del precio del propietario. Intervine en la negociación y se llegó a un acuerdo. Se firmó la promesa de compraventa, se recibió el depósito y se dio seguimiento a lo documental y notarial hasta las escrituras." },
+          { title: "Una oferta menor a lo esperado", text: "El propietario recibió una oferta por debajo de su expectativa, y el estado civil y el régimen matrimonial de los propietarios exigían cuidado para escriturar sin problemas. Analicé las propuestas, negocié las condiciones económicas, incluido el mobiliario, y la operación se cerró en un precio que el propietario aceptó." },
+          { title: "Un terreno con antecedentes complejos", text: "Una propietaria tenía un terreno con documentos antiguos, diferencias de superficie y una situación registral por aclarar. Revisé los antecedentes y coordiné la consulta con un abogado especializado, que identificó una posible vía jurídica para reconocer los derechos y avanzar hacia la regularización y la inscripción." },
+        ],
+      },
+      {
+        type: "cards",
+        heading: {
+          eyebrow: "Por qué conmigo",
+          title: "Qué te ofrezco como asesor",
+          text: "Más de 10 años en el sector inmobiliario y más de 30 de trayectoria en ingeniería civil, construcción, administración y dirección de proyectos.",
+        },
+        items: [
+          { title: "Análisis profesional de valor", text: "No fijo precios al azar: preparo un análisis comparativo para que decidas con fundamentos." },
+          { title: "Visión técnica y documental", text: "Reviso la propiedad desde lo comercial, lo técnico, lo financiero y lo documental." },
+          { title: "Asesoría integral", text: "Detecto desde el inicio posibles problemas documentales y registrales y los coordino con los especialistas que correspondan." },
+          { title: "Marketing y tecnología", text: "Portales inmobiliarios, redes sociales, campañas digitales, WhatsApp, esta página web y herramientas de inteligencia artificial para ampliar el alcance." },
+          { title: "Negociación a tu favor", text: "Busco las mejores condiciones posibles de precio, forma de pago y tiempos." },
+          { title: "Acompañamiento personal", text: "Comunicación directa y seguimiento en cada etapa hasta la firma, con el respaldo de eXp Realty México." },
+        ],
+      },
     ],
     faqs: [
+      { question: "¿Cuánto vale realmente mi propiedad?", answer: "No depende solo de lo que necesitas obtener ni de lo que invertiste. Preparo una opinión de valor con propiedades comparables, ubicación, superficie, antigüedad, estado de conservación, servicios y demanda de la zona, y con ella definimos un precio competitivo y una estrategia de venta." },
+      { question: "¿Cuánto tiempo tardaré en vender mi propiedad?", answer: "No hay un plazo único y no sería profesional garantizarlo. Una propiedad bien documentada, con precio competitivo y buena promoción puede encontrar comprador en aproximadamente 3 a 6 meses, aunque puede ser menos o más según el precio, la ubicación, el estado del inmueble, su situación legal y la demanda." },
+      { question: "¿Cuánto cobras por vender mi propiedad?", answer: "Los honorarios son competitivos y transparentes, se calculan como un porcentaje del precio final de venta y se presupuestan según las características de cada propiedad. Antes de empezar quedan por escrito en un contrato de intermediación inmobiliaria, junto con las responsabilidades de ambas partes." },
+      { question: "¿Tengo que darte exclusividad?", answer: "Se acuerda en el contrato de intermediación: puede ser exclusivo o no exclusivo. Con exclusividad suele haber más presupuesto para promoción y más probabilidad de vender rápido, pero lo importante es que las reglas queden claras desde el principio." },
+      { question: "¿Dónde vas a anunciar mi propiedad?", answer: "En portales inmobiliarios, Facebook e Instagram, campañas de publicidad digital, WhatsApp, esta página web, bases de datos de prospectos y la red de asesores. Cada tipo de inmueble necesita una estrategia distinta: no se promociona igual una casa, un departamento, un terreno o una nave industrial." },
+      { question: "¿Qué documentos necesito para vender?", answer: "Generalmente la escritura inscrita en el Registro Público de la Propiedad, identificación oficial, boleta predial, boleta de agua y certificado de libertad de gravamen, además de otros según el inmueble y la operación. También se integra un expediente de identificación del propietario, el comprador y la propiedad, como pide la NOM-247 a los asesores inmobiliarios." },
+      { question: "¿Puedo vender si todavía tengo hipoteca?", answer: "Sí. Hay que revisar el saldo pendiente, las condiciones de cancelación y el procedimiento ante la institución financiera y la notaría. Yo coordino el proceso para que la operación pueda concretarse correctamente." },
+      { question: "¿Puedo vender una propiedad que recibí por herencia?", answer: "Sí, siempre que se revise la situación jurídica y se determine quiénes tienen derechos y facultades para vender. En algunos casos hay que concluir antes un juicio sucesorio, una adjudicación o una inscripción registral, y se coordina con los especialistas correspondientes." },
+      { question: "¿Qué pasa si recibo una oferta por debajo de mi precio?", answer: "Se analiza la oferta junto con la forma de pago, la capacidad económica del comprador, los tiempos de escrituración y las condiciones del mercado. Mi función es negociar y defender tus intereses para obtener las mejores condiciones posibles." },
+      { question: "¿Me acompañas hasta la firma de escrituras?", answer: "Sí. El servicio no termina cuando aparece un comprador: doy seguimiento a la negociación, la integración de documentos, la coordinación con la notaría y los trámites hasta que concluye la escrituración." },
       { question: "¿Qué impuestos se pagan al vender una propiedad?", answer: "Al vender puede causarse el Impuesto Sobre la Renta, y existen supuestos de exención para casa habitación con condiciones. Cada caso es distinto, así que conviene revisarlo con la notaría o un contador antes de fijar el precio." },
-      { question: "¿Puedo vender si todavía debo la hipoteca?", answer: "En muchos casos sí. El saldo se liquida como parte de la operación y se cancela la hipoteca. Hay que pedir el estado de adeudo a la institución y coordinarlo con la notaría." },
     ],
     whatsappMessage: "Hola Hugo, quiero vender una propiedad",
   },

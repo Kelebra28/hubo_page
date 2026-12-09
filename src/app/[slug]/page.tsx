@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
+import { DarkBand } from "@/components/sections/DarkBand";
 import { FaqList } from "@/components/sections/FaqList";
 import { LandingBody } from "@/components/sections/LandingBody";
+import { Proof } from "@/components/sections/Proof";
 import { Showcase } from "@/components/sections/Showcase";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { toCard } from "@/content/cards";
@@ -41,6 +43,11 @@ export default async function LandingPage({ params }: PageProps<"/[slug]">) {
         sections={landing.sections}
         cta={{ label: "Hablar con Hugo", href: whatsappUrl(landing.whatsappMessage) }}
       />
+      {landing.extras?.map((extra) =>
+        extra.type === "cards"
+          ? <Proof key={extra.heading.title} heading={extra.heading} items={extra.items} />
+          : <DarkBand key={extra.title} eyebrow={extra.eyebrow} title={extra.title} items={extra.items} />,
+      )}
       <FaqList heading={{ eyebrow: "Preguntas frecuentes", title: "Dudas comunes" }} items={landing.faqs} />
       <Showcase tone="dark" heading={{ eyebrow: "Sigue explorando", title: "También te puede interesar" }} cards={related} />
     </PageShell>
