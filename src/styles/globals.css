@@ -112,7 +112,7 @@ p { text-wrap: pretty; }
   .menu-panel a { padding: 0.5rem 0; font-size: 1.02rem; }
   .menu-action { margin-top: 1.2rem; padding: 1rem; }
 }
-@media (max-width: 640px) { :root { --header-h: 74px; } .brand-text small { display: none; } }
+@media (max-width: 640px) { :root { --header-h: 74px; } .brand-text small { display: none; } .menu { width: 100%; border-left: 0; } }
 
 /* ===== Portada ===== */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; background: var(--night); isolation: isolate; overflow: hidden; }
