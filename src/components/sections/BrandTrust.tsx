@@ -13,7 +13,7 @@ export function BrandTrust({ eyebrow, title, paragraphs, brandText, brokerText }
     <section className="section section-brand-trust-dark">
       <div className="container brand-trust-grid">
         <div className="brand-trust-copy brand-trust-copy-light reveal">
-          <p className="section-mini-title section-mini-title-gold">{eyebrow}</p>
+          <p className="section-mini-title">{eyebrow}</p>
           <h2>{title}</h2>
           {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>

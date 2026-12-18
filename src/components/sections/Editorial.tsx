@@ -1,14 +1,14 @@
 import Image from "next/image";
-import photo from "@/assets/hugo_basurto.jpeg";
 import { SmartLink } from "@/components/ui/SmartLink";
+import type { Picture } from "@/content/images";
 import type { Action } from "@/content/types";
 
 type Props = {
   id: string; eyebrow: string; title: string; paragraphs: string[];
-  actions?: Action[]; photoAlt: string; caption: string; name: string;
+  actions?: Action[]; photo: Picture; photoAlt: string; caption: string; name: string;
 };
 
-export function Editorial({ id, eyebrow, title, paragraphs, actions, photoAlt, caption, name }: Props) {
+export function Editorial({ id, eyebrow, title, paragraphs, actions, photo, photoAlt, caption, name }: Props) {
   return (
     <section className="section section-editorial" id={id}>
       <div className="container editorial-grid">

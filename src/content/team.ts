@@ -1,4 +1,4 @@
-import type { Faq, Item } from "./types";
+import type { Faq, Item, ContactChoice } from "./types";
 
 export const faqs: Faq[] = [
   {
@@ -73,11 +73,10 @@ export const concerns: string[] = [
   "Menos improvisación y más visión"
 ];
 
-export const formOptions: string[] = [
-  "Quiero unirme al equipo",
-  "Quiero conocer más sobre eXp Realty",
-  "Tengo experiencia como asesor",
-  "Estoy empezando en el sector",
-  "Quiero hablar directamente con Hugo"
+export const contactChoices: ContactChoice[] = [
+  { title: "Unirme al equipo", text: "Quiero dar el siguiente paso", icon: "team", hint: "Ej. llevo 3 años como asesor en CDMX y quiero crecer" },
+  { title: "Conocer eXp Realty", text: "Modelo, comisiones y respaldo", icon: "info", hint: "Ej. quiero entender cómo funcionan las comisiones" },
+  { title: "Ya soy asesor", text: "Tengo cartera y experiencia", icon: "sell", hint: "Ej. cierro 6 operaciones al año en Edomex" },
+  { title: "Estoy empezando", text: "Quiero entrar al sector", icon: "start", hint: "Ej. vengo de ventas y quiero empezar en bienes raíces" },
 ];
 

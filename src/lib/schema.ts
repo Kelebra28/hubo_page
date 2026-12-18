@@ -1,4 +1,6 @@
+import portrait from "@/assets/hugo_basurto.jpeg";
 import { site } from "@/config/site";
+import { defaultOgImage } from "./seo";
 import type { Faq } from "@/content/types";
 import type { Post } from "@/content/posts";
 import type { Landing } from "@/content/landings";
@@ -23,22 +25,47 @@ const person = {
   jobTitle: "Asesor Inmobiliario",
   worksFor: { "@type": "Organization", name: brokerage },
   telephone: site.phone,
+  email: site.email,
   url: absolute("/"),
+  image: absolute(portrait.src),
+  sameAs: [site.inventoryUrl],
 };
+
+const website = {
+  "@type": "WebSite",
+  "@id": absolute("/#website"),
+  name: site.brand,
+  alternateName: site.name,
+  url: absolute("/"),
+  inLanguage: "es-MX",
+  publisher: { "@id": absolute("/#agent") },
+};
+
+const breadcrumb = (...items: { name: string; path: string }[]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Inicio", path: "/" }, ...items].map(({ name, path }, index) => ({
+    "@type": "ListItem", position: index + 1, name, item: absolute(path),
+  })),
+});
 
 export const homeSchema = (faqs: Faq[]) => ({
   "@context": context,
   "@graph": [
+    website,
     {
       "@type": "RealEstateAgent",
       "@id": absolute("/#agent"),
       name: site.name,
       alternateName: site.brand,
       description: "Asesor inmobiliario en Ciudad de México para compra, venta, renta e inversión en bienes raíces.",
-      areaServed: ["Ciudad de México", "Estado de México", "México"],
+      areaServed: ["Ciudad de México", "Estado de México"],
       telephone: site.phone,
+      email: site.email,
+      employee: { "@id": absolute("/#hugo") },
       url: absolute("/"),
-      image: absolute("/img/logo-hugo-basurto.jpeg"),
+      image: absolute(defaultOgImage),
+      logo: absolute("/img/logo-hugo-basurto.jpeg"),
+      sameAs: [site.inventoryUrl],
       address: { "@type": "PostalAddress", addressLocality: "Ciudad de México", addressRegion: "CDMX", addressCountry: "MX" },
       brand: { "@type": "Brand", name: brokerage },
     },
@@ -51,28 +78,33 @@ export const teamSchema = (faqs: Faq[]) => ({ "@context": context, "@graph": [pe
 
 export const postSchema = (post: Post) => ({
   "@context": context,
-  "@type": "BlogPosting",
-  mainEntityOfPage: absolute(post.path),
-  headline: post.title,
-  description: post.description,
-  image: absolute(post.ogImage),
-  author: person,
-  publisher: { "@type": "Organization", name: site.name },
-  datePublished: post.published,
-  dateModified: post.modified,
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      mainEntityOfPage: absolute(post.path),
+      headline: post.title,
+      description: post.description,
+      image: absolute(post.ogImage),
+      inLanguage: "es-MX",
+      author: person,
+      publisher: { "@type": "Organization", name: site.brand, logo: absolute("/img/logo-hugo-basurto.jpeg") },
+      datePublished: post.published,
+      dateModified: post.modified,
+    },
+    breadcrumb({ name: "Blog", path: "/blog/" }, { name: post.title, path: post.path }),
+  ],
 });
 
-export const landingSchema = ({ slug, title, description, faqs, label }: Landing) => ({
+type ServicePage = { name: string; label: string; description: string; path: string; faqs: Faq[] };
+
+export const serviceSchema = ({ name, label, description, path, faqs }: ServicePage) => ({
   "@context": context,
   "@graph": [
-    { "@type": "Service", name: title, description, url: absolute(`/${slug}/`), provider: person, areaServed: ["Ciudad de México", "Estado de México"] },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: absolute("/") },
-        { "@type": "ListItem", position: 2, name: label, item: absolute(`/${slug}/`) },
-      ],
-    },
+    { "@type": "Service", name, description, url: absolute(path), provider: person, areaServed: ["Ciudad de México", "Estado de México"] },
+    breadcrumb({ name: label, path }),
     faqPage(faqs),
   ],
 });
+
+export const landingSchema = ({ slug, title, description, faqs, label }: Landing) =>
+  serviceSchema({ name: title, label, description, path: `/${slug}/`, faqs });

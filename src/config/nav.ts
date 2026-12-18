@@ -1,14 +1,15 @@
-import { landings } from "@/content/landings";
+import { landings, type Landing } from "@/content/landings";
+import { valuationCopy, valuationPath } from "@/content/valuation";
 import { site, type NavLink } from "./site";
 
 export type NavItem = NavLink | { label: string; children: NavLink[] };
 
-const pagesOf = (group: "service" | "zone") =>
+const pagesOf = (group: Landing["group"]) =>
   landings.filter((landing) => landing.group === group).map(({ slug, label }) => ({ label, href: `/${slug}/` }));
 
 export const headerNav: NavItem[] = [
-  { label: "Inicio", href: "/" },
-  { label: "Servicios", children: pagesOf("service") },
+  { label: "Vender", children: [...pagesOf("sell"), { label: valuationCopy.label, href: valuationPath }] },
+  { label: "Servicios", children: [...pagesOf("service"), { label: "Asesores: únete al equipo", href: "/unete-equipo/" }] },
   { label: "Zonas", children: pagesOf("zone") },
   { label: "Propiedades", href: site.inventoryUrl },
   { label: "Blog", href: "/blog/" },
@@ -17,7 +18,6 @@ export const headerNav: NavItem[] = [
     children: [
       { label: "Acerca de Hugo", href: "/#sobre-hugo" },
       { label: "Preguntas frecuentes", href: "/#faq" },
-      { label: "Únete al equipo", href: "/unete-equipo/" },
     ],
   },
 ];
@@ -29,6 +29,8 @@ export const footerColumns = [
     links: headerNav.flatMap((item) => ("children" in item ? (item.label === "Nosotros" ? item.children : []) : [item])),
   },
 ];
+
+export const headerAction: NavLink = { label: "Valora tu propiedad", href: valuationPath };
 
 export const legalLinks: NavLink[] = [
   { label: "Aviso de privacidad", href: "/aviso-de-privacidad/" },

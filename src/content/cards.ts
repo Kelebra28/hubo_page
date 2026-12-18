@@ -9,3 +9,7 @@ export const toCard = ({ slug, label, description }: Landing) => ({
 });
 
 export const cardsOf = (group: Landing["group"]) => landings.filter((landing) => landing.group === group).map(toCard);
+
+type Path = { title: string; text: string; slug: string };
+
+export const toPathCard = ({ title, text, slug }: Path) => ({ title, text, href: `/${slug}/`, image: landingImages[slug] });

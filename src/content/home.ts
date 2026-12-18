@@ -1,4 +1,18 @@
-import type { Faq, Item } from "./types";
+import { landings } from "./landings";
+import type { Faq, Item, ContactChoice } from "./types";
+
+const sellerPage = landings.find(({ slug }) => slug === "vender-propiedad");
+
+export const sellSteps: Item[] = sellerPage?.sections ?? [];
+
+export const propertyTypes: Required<Item>[] = [
+  { title: "Casa", text: "Ubicación, terreno, construcción y estado de conservación definen su valor.", href: "/vender-propiedad/" },
+  { title: "Departamento", text: "Régimen de condominio, cuotas y amenidades presentados con claridad.", href: "/vender-propiedad/" },
+  { title: "Terreno", text: "Régimen de propiedad, uso de suelo, medidas y servicios en orden.", href: "/venta-de-terrenos/" },
+  { title: "Local comercial", text: "Uso de suelo, ubicación y flujo; rentado o desocupado.", href: "/vender-local-comercial/" },
+  { title: "Bodega", text: "Ficha técnica, accesos y documentos listos para el comprador.", href: "/vender-bodega-nave-industrial/" },
+  { title: "Nave industrial", text: "Altura, andenes, energía y ubicación en el corredor industrial.", href: "/vender-bodega-nave-industrial/" },
+];
 
 export const faqs: Faq[] = [
   {
@@ -15,7 +29,7 @@ export const faqs: Faq[] = [
   },
   {
     "question": "¿La atención es directa con Hugo?",
-    "answer": "Sí. El enfoque de esta página es que el contacto sea personal, claro y directo con Hugo Basurto, para ofrecer una atención más cercana y menos impersonal."
+    "answer": "Sí. Hablas con Hugo Basurto desde el primer mensaje y es quien da seguimiento a tu operación."
   },
   {
     "question": "¿Hugo Basurto trabaja solo en Ciudad de México?",
@@ -48,29 +62,6 @@ export const faqs: Faq[] = [
   {
     "question": "¿Puedo contactarlo aunque todavía no esté seguro de vender o comprar?",
     "answer": "Sí. Muchas veces una buena conversación inicial ayuda a entender mejor el panorama antes de tomar una decisión. La idea es orientarte con mayor claridad desde el inicio."
-  }
-];
-
-export const services: Item[] = [
-  {
-    "title": "Venta de propiedades",
-    "text": "Te ayudo a definir el valor de tu inmueble, preparar la operación y conectar con compradores serios para vender con mejor estrategia.",
-    "href": "/vender-propiedad/"
-  },
-  {
-    "title": "Renta de inmuebles",
-    "text": "Apoyo tanto a propietarios como a personas que buscan rentar con mejor filtrado, mayor orden y menor desgaste.",
-    "href": "/rentar-propiedad/"
-  },
-  {
-    "title": "Compra de propiedades",
-    "text": "Si estás buscando una propiedad para vivir o invertir, te acompaño a evaluar opciones, revisar condiciones y negociar mejor.",
-    "href": "/comprar-propiedad/"
-  },
-  {
-    "title": "Inversión inmobiliaria",
-    "text": "Reviso contigo el objetivo, perfil del inmueble y contexto de la operación para encontrar opciones más alineadas a tu visión patrimonial.",
-    "href": "/venta-de-terrenos/"
   }
 ];
 
@@ -109,38 +100,9 @@ export const concerns: string[] = [
   "Riesgos por falta de estructura en la operación"
 ];
 
-export const formOptions: string[] = [
-  "Quiero vender una propiedad",
-  "Quiero rentar una propiedad",
-  "Quiero comprar una propiedad",
-  "Quiero invertir en bienes raíces",
-  "Quiero hablar con Hugo"
+export const contactChoices: ContactChoice[] = [
+  { title: "Vender mi propiedad", text: "Valor, promoción y cierre", icon: "sell", hint: "Ej. casa de 3 recámaras en Coyoacán, quiero vender este año" },
+  { title: "Rentar mi propiedad", text: "Inquilino revisado, contrato claro", icon: "rent", hint: "Ej. departamento amueblado en la Narvarte" },
+  { title: "Comprar o rentar", text: "Busco dónde vivir o invertir", icon: "buy", hint: "Ej. busco casa en Naucalpan, presupuesto de 4 millones" },
+  { title: "Unirme al equipo", text: "Soy asesor inmobiliario", icon: "team", hint: "Ej. llevo 3 años como asesor en CDMX" },
 ];
-
-export const processes: { tag: string; title: string; steps: string[] }[] = [
-  {
-    "tag": "Vender",
-    "title": "Si quieres vender una propiedad",
-    "steps": [
-      "Entender el objetivo y el inmueble",
-      "Definir valor comercial",
-      "Preparar documentos",
-      "Diseñar estrategia de salida",
-      "Promoción y seguimiento",
-      "Negociación y cierre"
-    ]
-  },
-  {
-    "tag": "Comprar / Rentar",
-    "title": "Si buscas comprar o rentar",
-    "steps": [
-      "Definir necesidad y presupuesto",
-      "Seleccionar opciones",
-      "Coordinar visitas",
-      "Revisar condiciones",
-      "Negociar mejor",
-      "Firmar con más claridad"
-    ]
-  }
-];
-

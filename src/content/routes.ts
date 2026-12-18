@@ -1,8 +1,10 @@
 import { landings } from "./landings";
 import { posts } from "./posts";
+import { valuationPath } from "./valuation";
 
 export const routes = [
   { path: "/", priority: 1 },
+  { path: valuationPath, priority: 0.95 },
   ...landings.map(({ slug }) => ({ path: `/${slug}/`, priority: 0.9 })),
   { path: "/unete-equipo/", priority: 0.8 },
   { path: "/blog/", priority: 0.8 },

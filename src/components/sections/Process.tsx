@@ -1,22 +1,16 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { Heading } from "@/content/types";
+import type { Heading, Item } from "@/content/types";
 
-type Props = { heading: Heading; items: { tag: string; title: string; steps: string[] }[] };
-
-export function Process({ heading, items }: Props) {
+export function Process({ heading, steps }: { heading: Heading; steps: Item[] }) {
   return (
     <section className="section process-section">
-      <div className="container">
+      <div className="container process-layout">
         <SectionHeading {...heading} />
-        <div className="process-grid">
-          {items.map(({ tag, title, steps }) => (
-            <article className="process-card reveal" key={tag}>
-              <span className="process-step">{tag}</span>
-              <h3>{title}</h3>
-              <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
-            </article>
+        <ol className="process-list">
+          {steps.map(({ title, text }) => (
+            <li key={title}><h3>{title}</h3><p>{text}</p></li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

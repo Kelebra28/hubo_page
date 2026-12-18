@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Política de cookies | Raíces Hogar Feliz",
-  description: "Qué guarda este sitio en tu navegador y cómo borrarlo.",
+  description: "Qué guarda este sitio en tu navegador, para qué sirve y cómo borrarlo. No usamos cookies de publicidad ni de seguimiento.",
   path: "/politica-de-cookies/",
 });
 

@@ -6,7 +6,7 @@ import { posts } from "@/content/posts";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Blog Inmobiliario | Hugo Basurto | Consejos e Inversiones en CDMX",
+  title: "Blog inmobiliario en CDMX y Edomex | Hugo Basurto",
   description: "Artículos y consejos sobre el sector inmobiliario en Ciudad de México. Aprende sobre inversiones de terrenos, compra, venta y renta con Hugo Basurto.",
   path: "/blog/",
 });

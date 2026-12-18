@@ -7,8 +7,9 @@ import { Proof } from "@/components/sections/Proof";
 import { Showcase } from "@/components/sections/Showcase";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { toCard } from "@/content/cards";
-import { landingImages } from "@/content/images";
+import { landingImages, landingOgImage } from "@/content/images";
 import { landings } from "@/content/landings";
+import { valuationCopy, valuationPath } from "@/content/valuation";
 import { landingSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -23,11 +24,13 @@ const find = async (params: PageProps<"/[slug]">["params"]) => {
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">) {
   const { slug, metaTitle, description } = await find(params);
-  return buildMetadata({ title: metaTitle, description, path: `/${slug}/` });
+  return buildMetadata({ title: metaTitle, description, path: `/${slug}/`, image: landingOgImage(slug) });
 }
 
 export default async function LandingPage({ params }: PageProps<"/[slug]">) {
   const landing = await find(params);
+  const chat = { label: "Hablar con Hugo", href: whatsappUrl(landing.whatsappMessage) };
+  const valuation = { label: valuationCopy.label, href: valuationPath };
   const related = landings
     .filter(({ slug, group }) => group === landing.group && slug !== landing.slug)
     .map(toCard);
@@ -41,7 +44,8 @@ export default async function LandingPage({ params }: PageProps<"/[slug]">) {
         title={landing.title}
         intro={landing.intro}
         sections={landing.sections}
-        cta={{ label: "Hablar con Hugo", href: whatsappUrl(landing.whatsappMessage) }}
+        cta={landing.offersValuation ? valuation : chat}
+        secondary={landing.offersValuation ? chat : undefined}
       />
       {landing.extras?.map((extra) =>
         extra.type === "cards"

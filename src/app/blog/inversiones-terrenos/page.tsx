@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = buildMetadata({
-  title: "Inversiones de Terrenos: Guía de Plusvalía y Patrimonio | Hugo Basurto",
+  title: "Invertir en terrenos en México: guía 2026 | Hugo Basurto",
   description: post.description,
   path: post.path,
   image: post.ogImage,

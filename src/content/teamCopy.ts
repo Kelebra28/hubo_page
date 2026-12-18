@@ -69,6 +69,6 @@ export const teamCopy = {
   contact: {
     eyebrow: "Contacto directo",
     title: "Habla con Hugo si quieres explorar esta oportunidad.",
-    text: "Si te interesa conocer más sobre cómo integrarte a su equipo y crecer dentro de eXp Realty México, este es el punto de contacto directo.",
+    text: "Cuéntale qué te interesa y deja tus datos: se abrirá WhatsApp con tu mensaje listo y tú decides cuándo enviarlo.",
   },
 };
