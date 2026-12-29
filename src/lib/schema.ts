@@ -28,7 +28,7 @@ const person = {
   email: site.email,
   url: absolute("/"),
   image: absolute(portrait.src),
-  sameAs: [site.inventoryUrl],
+  sameAs: [site.inventoryUrl, ...site.profiles],
 };
 
 const website = {
@@ -65,7 +65,7 @@ export const homeSchema = (faqs: Faq[]) => ({
       url: absolute("/"),
       image: absolute(defaultOgImage),
       logo: absolute("/img/logo-hugo-basurto.jpeg"),
-      sameAs: [site.inventoryUrl],
+      sameAs: [site.inventoryUrl, ...site.profiles],
       address: { "@type": "PostalAddress", addressLocality: "Ciudad de México", addressRegion: "CDMX", addressCountry: "MX" },
       brand: { "@type": "Brand", name: brokerage },
     },

@@ -9,7 +9,7 @@ const display = Bodoni_Moda({ subsets: ["latin"], weight: "variable", axes: ["op
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  authors: [{ name: "Ricardo Kelebra" }],
+  authors: [{ name: site.name, url: site.url }],
   verification: { google: site.googleVerification },
 };
 
