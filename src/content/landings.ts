@@ -230,7 +230,7 @@ export const landings: Landing[] = [
     ],
     faqs: [
       { question: "¿Qué es una póliza jurídica de arrendamiento?", answer: "Es un servicio contratado con un tercero que suele investigar al solicitante y dar respaldo legal si hay incumplimiento. El alcance y el costo cambian según la empresa, por eso conviene leer las condiciones." },
-      { question: "¿Cuánto puede subir la renta cada año en CDMX?", answer: "En vivienda, el Código Civil de la Ciudad de México limita el aumento anual a la inflación reportada por el Banco de México del año anterior. Para locales u otros usos, y para inmuebles en otros estados, revisa las reglas que correspondan a tu contrato." },
+      { question: "¿Cuánto puede subir la renta cada año en CDMX?", answer: "En vivienda, el Código Civil de la Ciudad de México limita el aumento anual a la inflación reportada por el Banco de México del año anterior. Desde el 19 de junio de 2027, la nueva Ley de Rentas Justas tomará el dato del INEGI y aplicará el tope aunque cambie el inquilino. Para locales u otros usos, y para inmuebles en otros estados, revisa las reglas que correspondan a tu contrato." },
       { question: "¿Qué documentos necesito para rentar mi propiedad?", answer: "Normalmente identificación oficial, documento que acredite la propiedad o la facultad de rentar, comprobantes de predial y agua y, en condominios, el reglamento y el estado de las cuotas." },
     ],
     whatsappMessage: "Hola Hugo, tengo una propiedad y quiero rentarla",

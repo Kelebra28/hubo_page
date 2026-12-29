@@ -2,7 +2,7 @@ import portrait from "@/assets/hugo_basurto.jpeg";
 import { site } from "@/config/site";
 import { defaultOgImage } from "./seo";
 import type { Faq } from "@/content/types";
-import type { Post } from "@/content/posts";
+import { postPath, type Post } from "@/content/posts";
 import type { Landing } from "@/content/landings";
 
 const context = "https://schema.org";
@@ -81,7 +81,7 @@ export const postSchema = (post: Post) => ({
   "@graph": [
     {
       "@type": "BlogPosting",
-      mainEntityOfPage: absolute(post.path),
+      mainEntityOfPage: absolute(postPath(post)),
       headline: post.title,
       description: post.description,
       image: absolute(post.ogImage),
@@ -91,7 +91,8 @@ export const postSchema = (post: Post) => ({
       datePublished: post.published,
       dateModified: post.modified,
     },
-    breadcrumb({ name: "Blog", path: "/blog/" }, { name: post.title, path: post.path }),
+    breadcrumb({ name: "Blog", path: "/blog/" }, { name: post.title, path: postPath(post) }),
+    faqPage(post.faqs),
   ],
 });
 

@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { toCard } from "@/content/cards";
 import { landingImages, landingOgImage } from "@/content/images";
 import { landings } from "@/content/landings";
+import { posts, toPostCard } from "@/content/posts";
 import { valuationCopy, valuationPath } from "@/content/valuation";
 import { landingSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -34,6 +35,7 @@ export default async function LandingPage({ params }: PageProps<"/[slug]">) {
   const related = landings
     .filter(({ slug, group }) => group === landing.group && slug !== landing.slug)
     .map(toCard);
+  const guides = posts.filter((post) => post.landings.includes(landing.slug)).map(toPostCard);
 
   return (
     <PageShell whatsappMessage={landing.whatsappMessage}>
@@ -54,6 +56,7 @@ export default async function LandingPage({ params }: PageProps<"/[slug]">) {
       )}
       <FaqList heading={{ eyebrow: "Preguntas frecuentes", title: "Dudas comunes" }} items={landing.faqs} />
       <Showcase tone="dark" heading={{ eyebrow: "Sigue explorando", title: "También te puede interesar" }} cards={related} />
+      {guides.length > 0 && <Showcase heading={{ eyebrow: "Guías", title: "Antes de decidir, lee esto" }} cards={guides} />}
     </PageShell>
   );
 }

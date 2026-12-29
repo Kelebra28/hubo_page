@@ -1,5 +1,5 @@
 import { landings } from "./landings";
-import { posts } from "./posts";
+import { postPath, posts } from "./posts";
 import { valuationPath } from "./valuation";
 
 export const routes = [
@@ -10,5 +10,5 @@ export const routes = [
   { path: "/blog/", priority: 0.8 },
   { path: "/aviso-de-privacidad/", priority: 0.3 },
   { path: "/politica-de-cookies/", priority: 0.2 },
-  ...posts.map((post) => ({ path: post.path, priority: 0.9, lastModified: post.modified })),
+  ...posts.map((post) => ({ path: postPath(post), priority: 0.9, lastModified: post.modified })),
 ];

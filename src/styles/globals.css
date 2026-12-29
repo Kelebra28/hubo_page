@@ -369,10 +369,16 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--root); outl
 .article-container { max-width: 800px; }
 .article-title { margin-bottom: 1.6rem; font-size: clamp(2.2rem, 5vw, 3.8rem); }
 .article-cover { margin-bottom: 2.5rem; clip-path: var(--gable); }
-.article-cover img { width: 100%; }
+.article-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .article-content { font-size: 1.125rem; line-height: 1.8; color: var(--muted); }
 .article-content h2 { margin: 2.5rem 0 1rem; color: var(--ink); font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .article-content nav a { text-decoration: underline; }
+.article-content ul { margin: 0 0 1.5rem; padding-left: 1.3rem; }
+.article-content li { margin-bottom: 0.7rem; }
+.article-content strong { color: var(--ink); }
+.article-meta { margin: -0.6rem 0 1.6rem; color: var(--muted); font-size: 0.95rem; }
+.article-source { text-decoration: underline; overflow-wrap: anywhere; }
+.article-note { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
 .article-cta { margin-top: 3.5rem; padding: 2.5rem; background: var(--root); color: var(--white); }
 .article-cta :is(h2, h3) { margin: 0 0 0.8rem; color: var(--white); font-size: 2rem; }
 .article-cta p { color: #d4dfdd; }
